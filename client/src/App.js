@@ -10,12 +10,11 @@ function App() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Fetch weather details
   const handleWeather = async () => {
     setError("");
     setLoading(true);
     try {
-      const res = await axios.get("http://127.0.0.1:3001/api/weather");
+      const res = await axios.get("https://infohub-nyhz.onrender.com/api/weather");
       setWeather(res.data);
     } catch (err) {
       setError("Unable to load weather data.");
@@ -24,18 +23,16 @@ function App() {
     }
   };
 
-  // Fetch motivational quote
   const handleQuote = async () => {
     setError("");
     try {
-      const res = await axios.get("http://127.0.0.1:3001/api/quote");
+      const res = await axios.get("https://infohub-nyhz.onrender.com/api/quote");
       setQuote(res.data.quote);
     } catch (err) {
       setError("Unable to fetch quote.");
     }
   };
 
-  // Convert INR to USD/EUR
   const handleConvert = async () => {
     setError("");
     if (!amount) {
@@ -44,7 +41,7 @@ function App() {
     }
     try {
       const res = await axios.get(
-        `http://127.0.0.1:3001/api/currency?amount=${amount}`
+        `https://infohub-nyhz.onrender.com/api/currency?amount=${amount}`
       );
       setResult(res.data);
     } catch (err) {

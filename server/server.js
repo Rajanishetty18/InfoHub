@@ -43,7 +43,7 @@ app.get("/api/currency", (req, res) => {
   res.json({ usd, eur });
 });
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`Server running at http://127.0.0.1:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
